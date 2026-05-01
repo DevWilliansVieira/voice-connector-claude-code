@@ -1,0 +1,21 @@
+{
+  "sessions": {
+    "3afb8dac-3e72-49cb-b0f6-9ae9f081d3e9": {
+      "name": "Agente Alpha",
+      "voice": "pt-BR-AntonioNeural"
+    },
+    "test-123": {
+      "name": "Agente Beta",
+      "voice": "pt-BR-FranciscaNeural"
+    },
+    "test-sess-001": {
+      "name": "Agente Gamma",
+      "voice": "pt-BR-ThalitaNeural"
+    },
+    "new-session-xyz": {
+      "name": "Agente Delta",
+      "voice": "en-US-GuyNeural"
+    }
+  },
+  "next_index": 4
+}

@@ -1,0 +1,59 @@
+{
+  "name": "voice-connector",
+  "version": "1.0.0",
+  "description": "Modo de conversa por voz para o Claude Code. Cada sessão recebe um agente com voz única que se apresenta, anuncia o que vai fazer e pede permissão por voz apenas em operações de risco.",
+  "author": "willians.vieira@acovisa.com.br",
+  "license": "MIT",
+  "keywords": ["voice", "tts", "stt", "voz", "agente", "permissão"],
+  "claudeCode": {
+    "mcpServer": {
+      "command": "python",
+      "args": ["${pluginDir}/src/server.py"]
+    },
+    "hooks": {
+      "PreToolUse": [
+        {
+          "matcher": "Bash|PowerShell|Write|Edit|computer",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python \"${pluginDir}/src/hooks/pre_tool.py\""
+            }
+          ]
+        }
+      ],
+      "Notification": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python \"${pluginDir}/src/hooks/notification.py\""
+            }
+          ]
+        }
+      ],
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python \"${pluginDir}/src/hooks/stop.py\""
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "install": {
+    "steps": [
+      {
+        "type": "run",
+        "command": "python -m pip install -r ${pluginDir}/requirements.txt"
+      },
+      {
+        "type": "run",
+        "command": "python -c \"from faster_whisper import WhisperModel; WhisperModel('base', device='cpu', compute_type='int8')\""
+      }
+    ]
+  }
+}
